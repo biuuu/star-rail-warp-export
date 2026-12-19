@@ -1,4 +1,36 @@
-const { mergeList } = require('./mergeData')
+const { mergeData, mergeList } = require('./mergeData')
+
+test('partial imports keep local warp types and merge matching records by ID', () => {
+  const local = {
+    uid: '100000001',
+    result: new Map([
+      ['11', [{ id: '1' }, { id: '3' }]],
+      ['12', [{ id: '2' }]]
+    ])
+  }
+  const incoming = {
+    uid: local.uid,
+    result: new Map([
+      ['11', [{ id: '3' }, { id: '4' }]],
+      ['21', [{ id: '5' }]]
+    ])
+  }
+
+  expect(mergeData(local, incoming)).toEqual(new Map([
+    ['11', [{ id: '1' }, { id: '3' }, { id: '4' }]],
+    ['12', [{ id: '2' }]],
+    ['21', [{ id: '5' }]]
+  ]))
+  expect(local.result.has('21')).toBe(false)
+})
+
+test('an empty import preserves history only for the same UID', () => {
+  const local = { uid: '100000001', result: new Map([['12', [{ id: '1' }]]]) }
+  const incoming = { uid: local.uid, result: new Map() }
+
+  expect(mergeData(local, incoming)).toEqual(local.result)
+  expect(mergeData(local, { ...incoming, uid: '100000002' })).toEqual(incoming.result)
+})
 
 test('mergeList successed', () => {
   const listA = [{
