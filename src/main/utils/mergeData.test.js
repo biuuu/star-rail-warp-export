@@ -22,6 +22,7 @@ test('partial imports keep local warp types and merge matching records by ID', (
     ['21', [{ id: '5' }]]
   ]))
   expect(local.result.has('21')).toBe(false)
+  expect(mergeData(local, incoming).get('12')).not.toBe(local.result.get('12'))
 })
 
 test('an empty import preserves history only for the same UID', () => {
@@ -101,4 +102,14 @@ test('mergeList empty 2 successed', () => {
       "id": "1682521800010412900",
     }
   ])
+})
+
+test('mergeList does not share an input array when one side is empty', () => {
+  const local = [{ id: '2' }]
+  const incoming = []
+
+  const merged = mergeList(local, incoming)
+
+  expect(merged).toEqual(local)
+  expect(merged).not.toBe(local)
 })

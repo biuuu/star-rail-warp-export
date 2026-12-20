@@ -1,6 +1,6 @@
 const mergeList = (a, b) => {
-  if (!a || !a.length) return b || []
-  if (!b || !b.length) return a
+  if (!a || !a.length) return b ? [...b] : []
+  if (!b || !b.length) return [...a]
   const list = [...b, ...a]
   const result = []
   const idSet = new Set()
@@ -27,8 +27,11 @@ const mergeData = (local, origin) => {
     const localUid = local.uid
     const originUid = origin.uid
     if (localUid !== originUid) return origin.result
-    const originResult = new Map(localResult)
-    for (let [key, value] of origin.result) {
+    const originResult = new Map()
+    for (const [key, value] of localResult) {
+      originResult.set(key, mergeList(value))
+    }
+    for (const [key, value] of origin.result) {
       const newVal = mergeList(localResult.get(key), value)
       originResult.set(key, newVal)
     }
