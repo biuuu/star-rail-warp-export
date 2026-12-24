@@ -825,6 +825,16 @@
       "item_type": "光锥",
       "rank_type": "5"
     },
+    "23066": {
+      "name": "雨天请勿排班",
+      "item_type": "光锥",
+      "rank_type": "5"
+    },
+    "23067": {
+      "name": "闪亮如她",
+      "item_type": "光锥",
+      "rank_type": "5"
+    },
     "24000": {
       "name": "记一位星神的陨落",
       "item_type": "光锥",
@@ -1302,6 +1312,16 @@
     },
     "1513": {
       "name": "砂金•戏浪",
+      "item_type": "角色",
+      "rank_type": "5"
+    },
+    "1514": {
+      "name": "艾莲",
+      "item_type": "角色",
+      "rank_type": "5"
+    },
+    "1515": {
+      "name": "耀嘉音",
       "item_type": "角色",
       "rank_type": "5"
     },
@@ -2182,6 +2202,16 @@
       "item_type": "光錐",
       "rank_type": "5"
     },
+    "23066": {
+      "name": "雨天請勿排班",
+      "item_type": "光錐",
+      "rank_type": "5"
+    },
+    "23067": {
+      "name": "閃亮如她",
+      "item_type": "光錐",
+      "rank_type": "5"
+    },
     "24000": {
       "name": "記一位星神的隕落",
       "item_type": "光錐",
@@ -2659,6 +2689,16 @@
     },
     "1513": {
       "name": "砂金•戲浪",
+      "item_type": "角色",
+      "rank_type": "5"
+    },
+    "1514": {
+      "name": "艾蓮",
+      "item_type": "角色",
+      "rank_type": "5"
+    },
+    "1515": {
+      "name": "耀嘉音",
       "item_type": "角色",
       "rank_type": "5"
     },
@@ -3539,6 +3579,16 @@
       "item_type": "Light Cone",
       "rank_type": "5"
     },
+    "23066": {
+      "name": "No Shifts on Rainy Days",
+      "item_type": "Light Cone",
+      "rank_type": "5"
+    },
+    "23067": {
+      "name": "Shine Bright Like Her",
+      "item_type": "Light Cone",
+      "rank_type": "5"
+    },
     "24000": {
       "name": "On the Fall of an Aeon",
       "item_type": "Light Cone",
@@ -4016,6 +4066,16 @@
     },
     "1513": {
       "name": "Aventurine • Waveflair",
+      "item_type": "Character",
+      "rank_type": "5"
+    },
+    "1514": {
+      "name": "Ellen",
+      "item_type": "Character",
+      "rank_type": "5"
+    },
+    "1515": {
+      "name": "Astra Yao",
       "item_type": "Character",
       "rank_type": "5"
     },
@@ -4896,6 +4956,16 @@
       "item_type": "光円錐",
       "rank_type": "5"
     },
+    "23066": {
+      "name": "{RUBY_B#あめ}雨{RUBY_E#}の{RUBY_B#ひ}日{RUBY_E#}はシフトに{RUBY_B#い}入{RUBY_E#}れないで",
+      "item_type": "光円錐",
+      "rank_type": "5"
+    },
+    "23067": {
+      "name": "{RUBY_B#かのじょ}彼女{RUBY_E#}のように{RUBY_B#かがや}耀{RUBY_E#}いて",
+      "item_type": "光円錐",
+      "rank_type": "5"
+    },
     "24000": {
       "name": "とある{RUBY_B#アイオーン}星神{RUBY_E#}の{RUBY_B#うんらく}殞落{RUBY_E#}を{RUBY_B#しる}記{RUBY_E#}す",
       "item_type": "光円錐",
@@ -5373,6 +5443,16 @@
     },
     "1513": {
       "name": "アベンチュリン・{RUBY_B#なみ}波{RUBY_E#}と{RUBY_B#たわむ}戯{RUBY_E#}れる{RUBY_B#なつ}夏{RUBY_E#}",
+      "item_type": "キャラ",
+      "rank_type": "5"
+    },
+    "1514": {
+      "name": "エレン",
+      "item_type": "キャラ",
+      "rank_type": "5"
+    },
+    "1515": {
+      "name": "アストラ・ヤオ",
       "item_type": "キャラ",
       "rank_type": "5"
     },
@@ -6253,6 +6333,16 @@
       "item_type": "무기",
       "rank_type": "5"
     },
+    "23066": {
+      "name": "비 오는 날엔 근무 배정 금지",
+      "item_type": "무기",
+      "rank_type": "5"
+    },
+    "23067": {
+      "name": "밝게 빛나는 그녀처럼",
+      "item_type": "무기",
+      "rank_type": "5"
+    },
     "24000": {
       "name": "어떤 에이언즈의 몰락",
       "item_type": "무기",
@@ -6733,6 +6823,16 @@
       "item_type": "캐릭터",
       "rank_type": "5"
     },
+    "1514": {
+      "name": "엘렌",
+      "item_type": "캐릭터",
+      "rank_type": "5"
+    },
+    "1515": {
+      "name": "아스트라 야오",
+      "item_type": "캐릭터",
+      "rank_type": "5"
+    },
     "8001": {
       "name": "{NICKNAME}",
       "item_type": "캐릭터",
@@ -6784,5 +6884,5 @@
       "rank_type": "5"
     }
   },
-  "version": "4.7"
+  "version": "4.8"
 }
