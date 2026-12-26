@@ -21,6 +21,14 @@ function getTimeString() {
   return `${YYYY}${MM}${DD}_${HH}${mm}${ss}`;
 }
 
+const getSheetName = (name, key) => {
+  const label = name.replace(/[*?:\/\\]/g, ' ')
+  if (label.length <= 31) return label
+  // ExcelJS would truncate the part that distinguishes some warp types.
+  const prefix = `${key} …`
+  return prefix + label.slice(-(31 - prefix.length))
+}
+
 const addRawSheet = (workbook, data) => {
   const sheet = workbook.addWorksheet('rawData', {views: [{state: 'frozen', ySplit: 1}]})
   const excelKeys = ['gacha_id', 'gacha_type', 'id', 'item_id', 'item_type', 'lang', 'name', 'rank_type', 'time', 'uid']
@@ -59,7 +67,7 @@ const start = async () => {
   const workbook = new ExcelJS.Workbook()
   for (let [key, value] of data.result) {
     const name = typeMap.find(item => item.key === key)?.name
-    const sheet = workbook.addWorksheet(name.replace(/[*?:\/\\]/g, ' '), {views: [{state: 'frozen', ySplit: 1}]})
+    const sheet = workbook.addWorksheet(getSheetName(name, key), {views: [{state: 'frozen', ySplit: 1}]})
     let width = [24, 14, 8, 8, 8, 8, 8]
     if (!data.lang.includes('zh-')) {
       width = [24, 32, 16, 12, 12, 12, 8]
