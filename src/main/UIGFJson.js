@@ -82,6 +82,8 @@ const exportUIGF = async (uids) => {
 }
 
 function parseData(data, dataMap) {
+  // UIGF accepts numeric UIDs, while game records use string keys.
+  if (typeof data.uid === 'number') data.uid = String(data.uid)
   const resultTemp = []
   const isNew = !dataMap.has(data.uid)
 
