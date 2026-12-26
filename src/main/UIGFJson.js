@@ -95,14 +95,15 @@ function parseData(data, dataMap) {
   let idTargetLangJson = idJson[targetLang]
 
   data.list.forEach(recordEntry => {
+    const item = idTargetLangJson?.[recordEntry.item_id]
     resultTemp.push({
       gacha_id: recordEntry.gacha_id,
       gacha_type: recordEntry.gacha_type,
       item_id: recordEntry.item_id,
       count: recordEntry.count ?? "1",
       time: recordEntry.time,
-      name: idTargetLangJson?.[recordEntry.item_id].name ?? recordEntry.name,
-      item_type: idTargetLangJson?.[recordEntry.item_id].item_type ?? recordEntry.item_type,
+      name: item?.name ?? recordEntry.name,
+      item_type: item?.item_type ?? recordEntry.item_type,
       rank_type: recordEntry.rank_type,
       id: recordEntry.id
     })
