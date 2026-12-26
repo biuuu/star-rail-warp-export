@@ -79,14 +79,16 @@ const readData = async () => {
         });
       });
       if (data.uid) {
+        if (typeof data.uid === 'number') data.uid = String(data.uid)
         dataMap.set(data.uid, data)
       }
     } catch (e) {
       sendMsg(e, 'ERROR')
     }
   }
-  if ((!config.current && dataMap.size) || (config.current && dataMap.size && !dataMap.has(config.current))) {
-    await changeCurrent(dataMap.keys().next().value)
+  if (dataMap.size && !dataMap.has(config.current)) {
+    const current = String(config.current)
+    await changeCurrent(dataMap.has(current) ? current : dataMap.keys().next().value)
   }
 }
 
