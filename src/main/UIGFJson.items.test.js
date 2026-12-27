@@ -35,3 +35,19 @@ test('an item missing from the local dictionary keeps its imported name and type
     list[1]
   ])
 })
+
+test.each(['zh-cn', 'fr-fr'])('fills missing warp ranks without changing the %s import language', async lang => {
+  const importJson = ipcMain.handle.mock.calls.find(([name]) => name === 'IMPORT_UIGF_JSON')[1]
+  const uid = '100000001'
+  const common = { gacha_type: '11', gacha_id: '1001', time: '2025-01-02 12:00:00', item_id: '1001' }
+  const list = [
+    { ...common, id: '1', name: 'March 7th', item_type: 'Personnage' },
+    { ...common, id: '2', rank_type: '5' }
+  ]
+  fs.readJsonSync.mockReturnValue({ info: { version: 'v4.1' }, hkrpg: [{ uid, lang, timezone: 8, list }] })
+
+  const { dataMap } = await importJson()
+  const account = dataMap.get(uid)
+  expect(account.lang).toBe(lang)
+  expect(account.result.get('11').map(item => item.rank_type)).toEqual(['4', '5'])
+})
