@@ -1,5 +1,25 @@
 const { mergeData, mergeList } = require('./mergeData')
 
+test('first import and new banners sort and deduplicate warp IDs', () => {
+  const uid = '100000001'
+  const first = { id: '1682521800010412850' }
+  const next = { id: '1682521800010412851' }
+  const rows = [next, first, next]
+  const incoming = { uid, result: new Map([['11', rows]]) }
+  const local = { uid, result: new Map([['12', [next]]]) }
+
+  expect(mergeData(undefined, incoming).get('11')).toEqual([first, next])
+  const merged = mergeData(local, incoming)
+  expect(merged.get('11')).toEqual([first, next])
+  expect(merged.get('12')).toEqual([next])
+  expect(rows).toEqual([next, first, next])
+})
+
+test('keep legacy rows without usable IDs on first import', () => {
+  const result = new Map([['11', [{}, {}]]])
+  expect(mergeData(undefined, { uid: '1', result })).toEqual(result)
+})
+
 test('partial imports keep local warp types and merge matching records by ID', () => {
   const local = {
     uid: '100000001',
