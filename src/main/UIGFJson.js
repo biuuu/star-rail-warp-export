@@ -90,9 +90,11 @@ function parseData(data, dataMap) {
   let targetLang
   if (!isNew) targetLang = dataMap.get(data.uid).lang
   else targetLang = data.lang
-  if(!idJson[targetLang] && (!data.list[0].name || !data.list[0].item_type || !data.list[0].rank_type)) targetLang = config.lang
+  if (!idJson[targetLang] && (!targetLang || !data.list[0]?.name || !data.list[0]?.item_type)) targetLang = config.lang
 
-  let idTargetLangJson = idJson[targetLang]
+  const idTargetLangJson = idJson[targetLang]
+  // Rarity is the same in every language, even if the import has no local dictionary.
+  const rankMap = idTargetLangJson ?? idJson['zh-cn']
 
   data.list.forEach(recordEntry => {
     const item = idTargetLangJson?.[recordEntry.item_id]
@@ -104,7 +106,7 @@ function parseData(data, dataMap) {
       time: recordEntry.time,
       name: item?.name ?? recordEntry.name,
       item_type: item?.item_type ?? recordEntry.item_type,
-      rank_type: recordEntry.rank_type,
+      rank_type: recordEntry.rank_type ?? rankMap?.[recordEntry.item_id]?.rank_type,
       id: recordEntry.id
     })
   })
