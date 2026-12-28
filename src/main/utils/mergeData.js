@@ -1,7 +1,10 @@
 const mergeList = (a, b) => {
-  if (!a || !a.length) return b ? [...b] : []
-  if (!b || !b.length) return [...a]
-  const list = [...b, ...a]
+  if (!b || !b.length) return a ? [...a] : []
+  // Legacy imports without reliable IDs must keep their original rows.
+  if (!a?.length && !b.every(item => typeof item.id === 'string' && /^[1-9]\d*$/.test(item.id))) {
+    return [...b]
+  }
+  const list = [...b, ...(a || [])]
   const result = []
   const idSet = new Set()
   list.forEach(item => {
@@ -22,22 +25,15 @@ const mergeList = (a, b) => {
 }
 
 const mergeData = (local, origin) => {
-  if (local && local.result) {
-    const localResult = local.result
-    const localUid = local.uid
-    const originUid = origin.uid
-    if (localUid !== originUid) return origin.result
-    const originResult = new Map()
-    for (const [key, value] of localResult) {
-      originResult.set(key, mergeList(value))
-    }
-    for (const [key, value] of origin.result) {
-      const newVal = mergeList(localResult.get(key), value)
-      originResult.set(key, newVal)
-    }
-    return originResult
+  const localResult = local?.uid === origin.uid ? local?.result : undefined
+  const originResult = new Map()
+  for (const [key, value] of localResult || []) {
+    originResult.set(key, mergeList(value))
   }
-  return origin.result
+  for (const [key, value] of origin.result) {
+    originResult.set(key, mergeList(localResult?.get(key), value))
+  }
+  return originResult
 }
 
 module.exports = { mergeData, mergeList }
