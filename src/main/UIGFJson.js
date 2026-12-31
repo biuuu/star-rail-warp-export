@@ -81,7 +81,7 @@ const exportUIGF = async (uids) => {
   }
 }
 
-function parseData(data, dataMap) {
+async function parseData(data, dataMap) {
   // UIGF accepts numeric UIDs, while game records use string keys.
   if (typeof data.uid === 'number') data.uid = String(data.uid)
   const resultTemp = []
@@ -127,9 +127,9 @@ function parseData(data, dataMap) {
     temp = { result: mergedData, time: Date.now(), uid: dataMap.get(data.uid).uid, lang: targetLang, region_time_zone: dataMap.get(data.uid).region_time_zone, deleted: dataMap.get(data.uid).deleted }
   }
 
-  saveData(temp)
-  changeCurrent(data.uid)
+  await saveData(temp)
   dataMap.set(data.uid, temp)
+  await changeCurrent(data.uid)
 }
 
 const importUIGF = async () => {
@@ -149,11 +149,12 @@ const importUIGF = async () => {
         console.error('不支持此版本UIGF')
         return
       }
-      jsonData.hkrpg.forEach(uidData => {
-        parseData(uidData, dataMap)
-      })
+      // Each account writes the same config file when it becomes current.
+      for (const uidData of jsonData.hkrpg) {
+        await parseData(uidData, dataMap)
+      }
     } else if (jsonData?.info?.srgf_version) {
-      parseData({
+      await parseData({
         uid: jsonData.info.uid,
         lang: jsonData.info.lang,
         timezone: jsonData.info.region_time_zone,
