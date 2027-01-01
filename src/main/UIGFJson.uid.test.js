@@ -40,3 +40,36 @@ test.each([['100000001', 100000001], [100000001, '100000001']])(
     expect(saveJSON).toHaveBeenCalledWith('gacha-list-100000001.json', expect.objectContaining({ uid: current }))
   }
 )
+
+test.each(['UIGF', 'SRGF'])('waits for %s account and config writes before finishing the import', async format => {
+  jest.resetModules()
+  const { ipcMain } = require('electron')
+  const fs = require('fs-extra')
+  const config = require('./config')
+  const { saveJSON } = require('./utils')
+  require('./UIGFJson')
+  const importJson = ipcMain.handle.mock.calls.find(([name]) => name === 'IMPORT_UIGF_JSON')[1]
+  const uids = format === 'UIGF' ? ['100000001', '100000002'] : ['100000002']
+  const list = [{ id: '1', item_id: '1001', gacha_type: '11', gacha_id: '1001', time: '2025-01-02 12:00:00' }]
+  fs.readJsonSync.mockReturnValue(format === 'UIGF'
+    ? { info: { version: 'v4.1' }, hkrpg: uids.map(uid => ({ uid, lang: 'zh-cn', timezone: 8, list })) }
+    : { info: { srgf_version: 'v1.0', uid: uids[0], lang: 'zh-cn', region_time_zone: 8 }, list })
+
+  const files = []
+  let pending = 0
+  let maxPending = 0
+  const write = async file => {
+    maxPending = Math.max(maxPending, ++pending)
+    await new Promise(resolve => setImmediate(resolve))
+    files.push(file)
+    pending--
+  }
+  config.save.mockImplementation(() => write('config.json'))
+  saveJSON.mockImplementation(write)
+
+  const { current } = await importJson()
+  expect(pending).toBe(0)
+  expect(maxPending).toBe(1)
+  expect(files.filter(file => file !== 'config.json')).toEqual(uids.map(uid => `gacha-list-${uid}.json`))
+  expect(current).toBe('100000002')
+})
